@@ -1,0 +1,248 @@
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.2rem;
+  padding: 1.5rem 0 2rem;
+  perspective: 1100px;
+}
+
+.glass-envelope {
+  position: relative;
+  width: min(360px, 88vw);
+  height: 235px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: gentleBob 4.5s ease-in-out infinite;
+}
+
+.glass-envelope:hover {
+  transform: translateY(-6px) rotateX(4deg);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(191, 162, 255, 0.14),
+    rgba(28, 18, 53, 0.72)
+  );
+}
+
+.envelope-letter-peek {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 16%;
+  height: 70%;
+  border-radius: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 1.4rem;
+  font-size: 1.25rem;
+  color: var(--lavender);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(191, 162, 255, 0.08)
+  );
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.glass-envelope--opening .envelope-letter-peek {
+  transform: translateY(-64px) scale(1.03);
+  box-shadow: 0 0 36px rgba(191, 162, 255, 0.45);
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  clip-path: polygon(0 28%, 50% 62%, 100% 28%, 100% 100%, 0 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.13),
+    rgba(191, 162, 255, 0.09)
+  );
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1.5rem;
+}
+
+.envelope-seal {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--pink-soft);
+  background: radial-gradient(
+    circle,
+    rgba(191, 162, 255, 0.35),
+    rgba(245, 185, 219, 0.18)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 24px rgba(191, 162, 255, 0.45);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56%;
+  border-radius: 22px 22px 0 0;
+  clip-path: polygon(0 0, 100% 0, 50% 96%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(191, 162, 255, 0.12)
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  transform-origin: top center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 4;
+}
+
+.glass-envelope--opening .envelope-flap {
+  transform: rotateX(175deg);
+}
+
+/* Expanded Glass Letter */
+.letter-paper-wrap {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.letter-ambient-glow {
+  position: absolute;
+  inset: -24px;
+  border-radius: 40px;
+  background: radial-gradient(
+    circle at 50% 30%,
+    rgba(191, 162, 255, 0.22),
+    rgba(245, 185, 219, 0.1) 50%,
+    transparent 75%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.letter-paper {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.75rem, 4.5vw, 3.25rem);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(28, 18, 53, 0.76) 45%,
+    rgba(191, 162, 255, 0.08) 100%
+  );
+  animation: revealFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.letter-paper__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.letter-paper__tag {
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  color: var(--lavender);
+}
+
+.letter-close-btn {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  font-size: clamp(1.03rem, 2.2vw, 1.14rem);
+  line-height: 1.82;
+  color: var(--text-primary);
+}
+
+.letter-para {
+  opacity: 0;
+  animation: revealFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.letter-para--greeting {
+  font-size: clamp(1.65rem, 3.5vw, 2.15rem);
+  color: var(--lavender);
+  margin-bottom: 0.25rem;
+}
+
+.letter-para--highlight {
+  padding: 0.95rem 1.25rem;
+  border-left: 3px solid var(--lavender);
+  border-radius: 0 16px 16px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(191, 162, 255, 0.16),
+    rgba(245, 185, 219, 0.05) 85%,
+    transparent
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.letter-para--lines {
+  padding: 1rem 1.25rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.letter-para--closing {
+  margin-top: 0.6rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.letter-signature {
+  margin-top: 0.5rem;
+  padding-top: 1.2rem;
+  opacity: 0;
+  animation: revealFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.letter-signature__text {
+  display: inline-block;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--lavender);
+  text-shadow: 0 0 24px rgba(191, 162, 255, 0.6),
+    0 0 42px rgba(245, 185, 219, 0.35);
+}
+
+.letter-paper__bottom {
+  margin-top: 2.25rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+}

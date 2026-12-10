@@ -1,0 +1,91 @@
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: filter 1.2s ease, opacity 1.2s ease;
+}
+
+.ambient-bg--lit .ambient-orb--lavender {
+  opacity: 0.52;
+}
+
+.ambient-bg--lit .ambient-orb--pink {
+  opacity: 0.34;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  will-change: transform;
+  transition: opacity 1.4s ease;
+}
+
+.ambient-orb--lavender {
+  width: clamp(320px, 48vw, 660px);
+  height: clamp(320px, 48vw, 660px);
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(191, 162, 255, 0.45), transparent 70%);
+  opacity: 0.36;
+  animation: floatOrbSlow 24s ease-in-out infinite;
+}
+
+.ambient-orb--pink {
+  width: clamp(280px, 42vw, 560px);
+  height: clamp(280px, 42vw, 560px);
+  bottom: -10%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(245, 185, 219, 0.35), transparent 70%);
+  opacity: 0.24;
+  animation: floatOrbAlt 28s ease-in-out infinite;
+}
+
+.ambient-orb--deep {
+  width: clamp(260px, 38vw, 520px);
+  height: clamp(260px, 38vw, 520px);
+  top: 42%;
+  left: 52%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(124, 92, 218, 0.28), transparent 70%);
+  opacity: 0.32;
+  animation: floatOrbSlow 32s ease-in-out infinite reverse;
+}
+
+.ambient-stars {
+  position: absolute;
+  inset: 0;
+}
+
+.ambient-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #f8f5ff;
+  box-shadow: 0 0 8px rgba(191, 162, 255, 0.85);
+  animation: twinkleStar 4s ease-in-out infinite;
+}
+
+.ambient-hearts {
+  position: absolute;
+  inset: 0;
+}
+
+.ambient-heart {
+  position: absolute;
+  bottom: -40px;
+  color: rgba(245, 185, 219, 0.28);
+  filter: blur(0.4px) drop-shadow(0 0 6px rgba(191, 162, 255, 0.3));
+  animation: floatHeartUp 18s linear infinite;
+}
+
+.ambient-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    transparent 35%,
+    rgba(10, 6, 22, 0.55) 100%
+  );
+}

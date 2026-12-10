@@ -1,0 +1,101 @@
+.final-section {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 2.5rem);
+  background: radial-gradient(
+    ellipse 75% 65% at 50% 50%,
+    rgba(191, 162, 255, 0.14),
+    rgba(28, 18, 53, 0.5) 55%,
+    transparent 85%
+  );
+}
+
+.final-card {
+  width: 100%;
+  max-width: 720px;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3.25rem);
+  text-align: center;
+}
+
+.final-heart-wrap {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle,
+    rgba(191, 162, 255, 0.32),
+    rgba(245, 185, 219, 0.14)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--pink-soft);
+  animation: heartBeatSoft 2.8s ease-in-out infinite;
+}
+
+.final-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.final-line {
+  opacity: 0;
+  font-size: clamp(1.02rem, 2.3vw, 1.18rem);
+  color: var(--text-muted);
+}
+
+.final-line--show {
+  animation: revealFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.final-closing {
+  opacity: 0;
+}
+
+.final-closing--show {
+  animation: revealFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+}
+
+.final-title {
+  font-size: clamp(2.2rem, 5.2vw, 3.4rem);
+  color: var(--text-primary);
+  text-shadow: 0 6px 32px rgba(191, 162, 255, 0.32);
+}
+
+.final-subtitle {
+  margin-top: 0.75rem;
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  color: var(--text-muted);
+}
+
+.final-signature-box {
+  margin: 2rem auto 2.25rem;
+  padding: 1.5rem 1.75rem;
+  max-width: 460px;
+  background: linear-gradient(
+    135deg,
+    rgba(191, 162, 255, 0.14),
+    rgba(245, 185, 219, 0.08)
+  );
+}
+
+.final-signature {
+  font-size: clamp(1.65rem, 3.8vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--lavender);
+  text-shadow: 0 0 26px rgba(191, 162, 255, 0.55);
+}
+
+.final-always {
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}

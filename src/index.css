@@ -1,0 +1,116 @@
+@import './styles/variables.css';
+@import './styles/glass.css';
+@import './styles/animations.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      rgba(191, 162, 255, 0.14),
+      transparent 60%
+    ),
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-secondary) 55%, var(--bg-deep) 100%);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.18;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.section-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--section-pad);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lavender);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4.8vw, 3.25rem);
+  color: var(--text-primary);
+  text-shadow: 0 4px 28px rgba(191, 162, 255, 0.2);
+}
+
+.section-subtitle {
+  margin: 0.9rem auto 0;
+  max-width: 580px;
+  font-size: clamp(0.98rem, 2vw, 1.1rem);
+  color: var(--text-muted);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c0818;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(191, 162, 255, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(191, 162, 255, 0.48);
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 3px;
+}
