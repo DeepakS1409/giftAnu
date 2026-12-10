@@ -2,10 +2,12 @@
   position: relative;
   z-index: 2;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 2.5rem);
+  padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4vw, 2.5rem)
+    clamp(5.5rem, 10vw, 5rem);
   background: radial-gradient(
     ellipse 75% 65% at 50% 50%,
     rgba(191, 162, 255, 0.14),
@@ -17,7 +19,7 @@
 .final-card {
   width: 100%;
   max-width: 720px;
-  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3.25rem);
+  padding: clamp(2rem, 5.5vw, 4rem) clamp(1.15rem, 4.5vw, 3.25rem);
   text-align: center;
 }
 
@@ -64,8 +66,9 @@
 }
 
 .final-title {
-  font-size: clamp(2.2rem, 5.2vw, 3.4rem);
+  font-size: clamp(1.9rem, 5.2vw, 3.4rem);
   color: var(--text-primary);
+  overflow-wrap: break-word;
   text-shadow: 0 6px 32px rgba(191, 162, 255, 0.32);
 }
 
@@ -87,10 +90,11 @@
 }
 
 .final-signature {
-  font-size: clamp(1.65rem, 3.8vw, 2.25rem);
+  font-size: clamp(1.42rem, 3.8vw, 2.25rem);
   font-weight: 700;
   letter-spacing: 0.05em;
   color: var(--lavender);
+  overflow-wrap: break-word;
   text-shadow: 0 0 26px rgba(191, 162, 255, 0.55);
 }
 
